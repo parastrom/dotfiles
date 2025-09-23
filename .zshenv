@@ -46,4 +46,5 @@ JAVA_HOME="/usr/lib/jvm/java-1.21.0-openjdk-amd64"
 # Export the updated PATH
 export PATH
 
-. "$HOME/.local/bin/env"
+# . "$HOME/.local/bin/env"
+. "/home/tomisin/.local/share/bob/env/env.sh"

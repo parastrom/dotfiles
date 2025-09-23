@@ -1,6 +1,6 @@
 theme "kanso-ink"
-theme_dir "/home/andromeda/.config/zellij/themes/"
-layout_dir "/home/andromeda/.config/zellij/layouts/"
+theme_dir "/home/tomisin/.config/zellij/themes/"
+layout_dir "/home/tomisin/.config/zellij/layouts/"
 
 default_mode "locked"
 pane_frames false

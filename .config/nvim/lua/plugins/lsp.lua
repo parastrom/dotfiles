@@ -22,13 +22,11 @@ return {
 					"bashls",
 					"cssls",
 					"clangd",
-					"gleam",
 					"graphql",
 					"html",
 					"jsonls",
 					"lua_ls",
 					"marksman",
-					"ocamllsp",
 					"prismals",
 					"pyright",
 					"ruff",
@@ -40,6 +38,7 @@ return {
 					"zls",
 				},
 				automatic_installation = true,
+        automatic_enable = false,
 			})
 
 			local default_handlers = {
@@ -51,9 +50,7 @@ return {
 			-- server-specific diffs only
 			local servers = {
 				bashls = {},
-				cssls = {},
 				clangd = { cmd = { "clangd", "--offset-encoding=utf-32" } },
-				gleam = {},
 				graphql = {},
 				html = {},
 				jsonls = {},
@@ -66,8 +63,6 @@ return {
 					},
 				},
 				marksman = {},
-				ocamllsp = {},
-				prismals = {},
 				pyright = {
 					settings = {
 						pyright = { disableOrganizeImports = true },
@@ -77,7 +72,6 @@ return {
 				ruff = {},
 				solidity = {},
 				sqlls = {},
-				tailwindcss = {},
 				ts_ls = {
 					settings = { experimental = { enableProjectDiagnostics = true } },
 					handlers = { ["textDocument/publishDiagnostics"] = {} },
@@ -86,7 +80,6 @@ return {
 				zls = {},
 			}
 
-			-- new API: register configs
 			for name, cfg in pairs(servers) do
 				vim.lsp.config(name, {
 					capabilities = capabilities,
