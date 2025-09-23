@@ -20,25 +20,20 @@ return {
 			require("mason-lspconfig").setup({
 				ensure_installed = {
 					"bashls",
-					"cssls",
 					"clangd",
-					"graphql",
-					"html",
 					"jsonls",
 					"lua_ls",
 					"marksman",
-					"prismals",
 					"pyright",
 					"ruff",
 					"solidity",
 					"sqlls",
-					"tailwindcss",
 					"ts_ls",
 					"yamlls",
 					"zls",
 				},
 				automatic_installation = true,
-        automatic_enable = false,
+				automatic_enable = false,
 			})
 
 			local default_handlers = {
@@ -51,7 +46,6 @@ return {
 			local servers = {
 				bashls = {},
 				clangd = { cmd = { "clangd", "--offset-encoding=utf-32" } },
-				graphql = {},
 				html = {},
 				jsonls = {},
 				lua_ls = {
@@ -113,12 +107,6 @@ return {
 				formatters_by_ft = {
 					lua = { "stylua" },
 					python = { "ruff_lsp" },
-					javascript = { "prettier" },
-					typescript = { "prettier" },
-					javascriptreact = { "prettier" },
-					typescriptreact = { "prettier" },
-					css = { "prettier" },
-					html = { "prettier" },
 					json = { "prettier" },
 					yaml = { "prettier" },
 					markdown = { "prettier" },
