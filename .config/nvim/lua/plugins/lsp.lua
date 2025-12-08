@@ -5,7 +5,6 @@ return {
 		cmd = { "LspInfo", "LspInstall", "LspUninstall", "Mason" },
 		dependencies = {
 			"williamboman/mason.nvim",
-			"williamboman/mason-lspconfig.nvim",
 			"folke/neodev.nvim",
 			"stevearc/conform.nvim",
 			{ "j-hui/fidget.nvim", tag = "legacy" },
@@ -15,26 +14,33 @@ return {
 			local map_lsp_keybinds = require("user.keymaps").map_lsp_keybinds
 
 			require("neodev").setup()
-
 			require("mason").setup({ ui = { border = "rounded" } })
-			require("mason-lspconfig").setup({
-				ensure_installed = {
-					"bashls",
-					"clangd",
-					"jsonls",
-					"lua_ls",
-					"marksman",
-					"pyright",
-					"ruff",
-					"solidity",
-					"sqlls",
-					"ts_ls",
-					"yamlls",
-					"zls",
-				},
-				automatic_installation = true,
-				automatic_enable = false,
-			})
+
+			local ensure_installed = {
+				"bash-language-server",
+				"clangd",
+				"json-lsp",
+				"lua-language-server",
+				"marksman",
+				"pyright",
+				"ruff",
+				"sqlls",
+				"typescript-language-server",
+				"yaml-language-server",
+				"zls",
+			}
+			local installed_package_names = require("mason-registry").get_installed_package_names()
+			for _, v in ipairs(ensure_installed) do
+				if not vim.tbl_contains(installed_package_names, v) then
+					vim.cmd(":MasonInstall " .. v)
+				end
+			end
+
+			local installed_packages = require("mason-registry").get_installed_packages()
+			local installed_lsp_names = vim.iter(installed_packages):fold({}, function(acc, pack)
+				table.insert(acc, pack.spec.neovim and pack.spec.neovim.lspconfig)
+				return acc
+			end)
 
 			local default_handlers = {
 				["textDocument/hover"] = vim.lsp.with(vim.lsp.handlers.hover, { border = "rounded" }),
@@ -44,11 +50,10 @@ return {
 
 			-- server-specific diffs only
 			local servers = {
-				bashls = {},
+				bash_language_server = {},
 				clangd = { cmd = { "clangd", "--offset-encoding=utf-32" } },
-				html = {},
-				jsonls = {},
-				lua_ls = {
+				json_language_server = {},
+				lua_language_server = {
 					settings = {
 						Lua = {
 							workspace = { checkThirdParty = false },
@@ -64,13 +69,12 @@ return {
 					},
 				},
 				ruff = {},
-				solidity = {},
 				sqlls = {},
-				ts_ls = {
+				typescript_language_server = {
 					settings = { experimental = { enableProjectDiagnostics = true } },
 					handlers = { ["textDocument/publishDiagnostics"] = {} },
 				},
-				yamlls = {},
+				yaml_language_server = {},
 				zls = {},
 			}
 

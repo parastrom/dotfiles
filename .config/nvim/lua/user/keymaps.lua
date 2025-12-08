@@ -323,6 +323,8 @@ tnoremap("jj", [[<C-\><C-n>]])
 -- Reenable default <space> functionality to prevent input delay
 tnoremap("<space>", "<space>")
 
+vnoremap("<leader>fj", ":<c-u>'<,'>! jq --indent 4 '.' <CR>")
+
 -- Updated Trouble keymaps using the new API
 nnoremap("<leader>xw", "<cmd>Trouble diagnostics toggle<cr>", { desc = "Trouble Workspace diagnostics" })
 nnoremap("<leader>xd", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", { desc = "Trouble Document diagnostics" })
