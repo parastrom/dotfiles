@@ -5,7 +5,7 @@ return {
 			"mfussenegger/nvim-dap",
 			"nvim-lua/plenary.nvim",
 		},
-		version = "^5",
+		version = "^9",
 		ft = { "rust" },
 		opts = {
 			server = {
@@ -47,7 +47,7 @@ return {
 						diagnostics = {
 							enable = true,
 							experimental = {
-								enable = true,
+								enable = false,
 							},
 							refreshSupport = false,
 						},
