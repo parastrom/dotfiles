@@ -1,12 +1,11 @@
 theme "kanso-ink"
-theme_dir "/home/andromeda/.config/zellij/themes/"
-layout_dir "/home/andromeda/.config/zellij/layouts/"
+theme_dir "~/.config/zellij/themes/"
+layout_dir "~/.config/zellij/layouts/"
 
 default_mode "locked"
 pane_frames false
 mouse_mode false
 on_force_close "detach"
-session_serialization false
 disable_session_metadata true
 simplified_ui true
 default_layout "compact"

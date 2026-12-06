@@ -13,14 +13,19 @@ path=(
     $HOME/dev/cryp/bin
     $HOME/bat-extras/bin
     $HOME/.local/share/solana/install/active_release/bin
+    $HOME/go/bin
     /opt/nvim
-    /usr/local/go/bin
+    /usr/local/cuda/bin
     /usr/local/bin
     /usr/bin
     $path
 )
 
-export JAVA_HOME="/usr/lib/jvm/java-1.21.0-openjdk-amd64"
+# Keep JAVA_HOME portable across distributions and JDK versions when java is installed.
+if [[ -z "$JAVA_HOME" ]] && command -v java >/dev/null 2>&1; then
+    java_bin="$(readlink -f "$(command -v java)")"
+    export JAVA_HOME="${java_bin:h:h}"
+fi
 export PATH
 
 # Source additional env files if they exist
