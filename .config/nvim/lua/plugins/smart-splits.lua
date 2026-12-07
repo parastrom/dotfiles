@@ -1,13 +1,13 @@
 return {
 	{
-		"mrjones2014/smart-splits.nvim",
-		-- not lazy: the tmux backend sets @pane-is-vim only when the plugin loads
+		"smart-splits-nvim/smart-splits.nvim",
+		-- Not lazy: tmux learns that this pane runs Neovim only when the plugin loads.
 		lazy = false,
-		opts = {
-			mux = { backend = "smart-splits-backend-tmux" },
-		},
 		dependencies = {
 			{ "smart-splits-nvim/backend-tmux", main = "smart-splits-backend-tmux" },
+		},
+		opts = {
+			mux = { backend = "smart-splits-backend-tmux" },
 		},
 	},
 }

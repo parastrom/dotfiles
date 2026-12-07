@@ -1,8 +1,5 @@
 vim.api.nvim_create_autocmd("VimResized", {
-  group = vim.api.nvim_create_augroup("WinResize", {
-    clear = true
-  }),
-  pattern = "*",
-  command = "wincmd =",
-  desc = "Auto-reize windows on terminal buffer resize.",
+	group = vim.api.nvim_create_augroup("resize_windows", { clear = true }),
+	desc = "Equalize window sizes when the terminal is resized",
+	command = "wincmd =",
 })

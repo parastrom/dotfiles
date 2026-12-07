@@ -1,0 +1,55 @@
+/* Ghostty tab bar styled like the tmux status bar (see ~/.config/tmux/tmux.conf) */
+
+tabbar,
+tabbar > revealer > box,
+tabbar tabbox {
+  background: #0b0e11;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  margin: 0;
+  min-height: 0;
+}
+
+tabbar tab {
+  background: transparent;
+  color: #c9d1d9;
+  font-family: "Paper Mono";
+  font-size: 10pt;
+  border-radius: 0;
+  box-shadow: none;
+  min-height: 0;
+  margin: 0;
+  padding: 0 8px;
+}
+
+tabbar tab:hover,
+tabbar tab:selected:hover {
+  background: transparent;
+}
+
+tabbar tab:selected {
+  background: transparent;
+  color: #7aa2f7;
+  font-weight: bold;
+}
+
+tabbar tab.needs-attention {
+  color: #e5c07b;
+}
+
+/* tmux shows no separators or close buttons */
+tabbar tabbox > separator {
+  opacity: 0;
+  min-height: 0;
+}
+
+/* The close button sets the tab height, so shrink it to zero, not only hide it */
+tabbar tab button.tab-close-button {
+  opacity: 0;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  margin: 0;
+  -gtk-icon-size: 0;
+}

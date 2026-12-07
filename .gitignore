@@ -1,3 +1,4 @@
 lazy-lock.json
 .zcompdump*
 .config/nvim/lazy-lock.json
+.config/tmux/plugins/

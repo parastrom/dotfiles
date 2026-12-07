@@ -2,6 +2,8 @@ return {
 	{
 		"echasnovski/mini.pick",
 		version = false,
+		-- The keymaps require it on first use.
+		lazy = true,
 		config = function()
 			local pick = require("mini.pick")
 			pick.setup({
@@ -11,7 +13,7 @@ return {
 						local lines = vim.o.lines
 
 						local width = math.floor(cols) -- 100% of width
-						local height = math.floor(lines * 0.20) -- 70% of height
+						local height = math.floor(lines * 0.20) -- 20% of height
 
 						return {
 							anchor = "NW",
@@ -33,6 +35,8 @@ return {
 	{
 		"echasnovski/mini.extra",
 		version = false,
+		-- The keymaps require it on first use.
+		lazy = true,
 		config = function()
 			require("mini.extra").setup()
 		end,

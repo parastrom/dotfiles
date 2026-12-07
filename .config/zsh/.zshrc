@@ -15,11 +15,19 @@ else
 fi
 _comp_options+=(globdots)
 
-# cryp tab completion (argcomplete lives in the cryp conda env, not base python)
-autoload -Uz bashcompinit && bashcompinit
-eval "$(~/miniconda3/envs/cryp/bin/register-python-argcomplete cryp)"
-_cryp_argcomplete() { PATH="$HOME/miniconda3/envs/cryp/bin:$PATH" _python_argcomplete "$@" }
-complete -o nospace -o default -o bashdefault -F _cryp_argcomplete cryp
+# cryp (argcomplete). bin/cryp exits unless run from the 'cryp' conda env,
+# so put that env first in PATH for the completion call only.
+_cryp() {
+  local -a out
+  out=( "${(@ps:\013:)$(
+    _ARGCOMPLETE=1 _ARGCOMPLETE_IFS=$'\013' _ARGCOMPLETE_SUPPRESS_SPACE=1 \
+    COMP_LINE="${BUFFER}" COMP_POINT="${CURSOR}" \
+    PATH="$HOME/miniconda3/envs/cryp/bin:$PATH" \
+    cryp 8>&1 9>&2 1>/dev/null 2>/dev/null
+  )}" )
+  compadd -- "${out[@]}"
+}
+compdef _cryp cryp
 
 # vi mode
 bindkey -v
@@ -95,8 +103,13 @@ eval "$(mise activate zsh)"
 
 # Lazy conda - only load when needed
 conda() {
+  local conda_init="$HOME/miniconda3/etc/profile.d/conda.sh"
+  if [[ ! -r "$conda_init" ]]; then
+    print -u2 "conda initialization script not found: $conda_init"
+    return 1
+  fi
   unfunction conda
-  . "/home/tomisin/miniconda3/etc/profile.d/conda.sh"
+  . "$conda_init"
   conda "$@"
 }
 

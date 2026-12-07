@@ -2,6 +2,8 @@ font-size = 12
 gtk-titlebar = false
 gtk-tabs-location = bottom
 gtk-wide-tabs = false
+window-show-tab-bar = always
+gtk-custom-css = ~/.config/ghostty/tabs.css
 
 
 keybind = ctrl+shift+c=copy_to_clipboard
@@ -42,4 +44,4 @@ cursor-style-blink = false
 mouse-hide-while-typing = true
 unfocused-split-opacity = 1
 
-theme = "rose-pine"
+theme = "kanso-ink"

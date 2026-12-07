@@ -1,21 +1,12 @@
 return {
 	{
 		"mrcjkb/rustaceanvim",
-		dependencies = {
-			"mfussenegger/nvim-dap",
-			"nvim-lua/plenary.nvim",
-		},
 		version = "^9",
 		ft = { "rust" },
 		opts = {
 			server = {
-				---@diagnostic disable-next-line: unused-local
-				on_attach = function(client, bufnr)
-					local map_lsp_keybinds = require("user.keymaps").map_lsp_keybinds
-					map_lsp_keybinds(bufnr)
-					vim.keymap.set("n", "<leader>dr", function()
-						vim.cmd.RustLsp("debuggables")
-					end, { buffer = bufnr, desc = "Rust: Run Debuggables" })
+				-- The LspAttach autocmd in lsp.lua maps the common LSP keys.
+				on_attach = function(_, bufnr)
 					vim.keymap.set("n", "<leader>rr", function()
 						vim.cmd.RustLsp("runnables")
 					end, { buffer = bufnr, desc = "Rust: Run Runnables" })
@@ -34,6 +25,7 @@ return {
 						procMacro = {
 							enable = true,
 							ignored = {
+								["napi-derive"] = { "napi" },
 								["async-recursion"] = { "async_recursion" },
 							},
 						},
@@ -49,7 +41,6 @@ return {
 							experimental = {
 								enable = false,
 							},
-							refreshSupport = false,
 						},
 					},
 				},

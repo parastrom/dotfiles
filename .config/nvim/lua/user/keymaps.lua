@@ -6,8 +6,6 @@ local xnoremap = require("user.keymap_utils").xnoremap
 
 local M = {}
 
-local TERM = os.getenv("TERM")
-
 -- Normal --
 -- Disable Space bar since it'll be used as the leader key
 nnoremap("<space>", "<nop>")
@@ -123,9 +121,11 @@ nnoremap("[w", function()
 	vim.api.nvim_feedkeys("zz", "n", false)
 end)
 
-nnoremap("<leader>d", vim.diagnostic.open_float)
+nnoremap("gl", vim.diagnostic.open_float, { desc = "Line diagnostics" })
 
-nnoremap("<leader>bd", "<cmd>bprevious<cr><cmd>bdelete #<cr>", { desc = "[B]uffer [D]elete" })
+nnoremap("<leader>bd", function()
+	Snacks.bufdelete()
+end, { desc = "[B]uffer [D]elete" })
 -- Place all dignostics into a qflist
 nnoremap("<leader>ld", vim.diagnostic.setqflist, { desc = "Quickfix [L]ist [D]iagnostics" })
 
@@ -155,22 +155,21 @@ end, { desc = "Toggle maximize window" })
 nnoremap("<leader>=", "<C-w>=")
 
 -- Create new vertical window
-nnoremap("<leader>wv", "<C-w>v")
+nnoremap("<leader>wv", "<C-w>v", { desc = "Split window vertically" })
 
 -- Create new horizontal window
-nnoremap("<leader>ws", "<C-w>s")
+nnoremap("<leader>ws", "<C-w>s", { desc = "Split window horizontally" })
 
 --Hide the current window
 nnoremap("<leader>h", ":hide<CR>")
 
 -- Press leader f to format
-nnoremap("<leader>f", ":Format<cr>")
+nnoremap("<leader>f", function()
+	require("conform").format()
+end, { desc = "Format buffer" })
 
 -- Press leader rw to rotate open windows
 nnoremap("<leader>rw", ":RotateWindows<cr>", { desc = "[R]otate [W]indows" })
-
--- Press gx to open the link under the cursor
-nnoremap("gx", ":sil !open <cWORD><cr>", { silent = true })
 
 -- Git keymaps --
 nnoremap("<leader>gb", ":Gitsigns toggle_current_line_blame<cr>")
@@ -216,7 +215,7 @@ nnoremap("<leader>/", function()
 	require("mini.extra").pickers.buf_lines({ scope = "current" })
 end, { desc = "[/] Fuzzy search in current buffer" })
 
--- LSP Keybinds (exports a function to be used in ../../after/plugin/lsp.lua b/c we need a reference to the current buffer) --
+-- LSP keybinds. lua/plugins/lsp.lua calls this on LspAttach for each buffer. --
 
 M.map_lsp_keybinds = function(buffer_number)
 	-- Core LSP
@@ -225,9 +224,10 @@ M.map_lsp_keybinds = function(buffer_number)
 	nnoremap("gd", vim.lsp.buf.definition, { desc = "LSP: [G]oto [D]efinition", buffer = buffer_number })
 
 	-- MiniExtra LSP pickers (preview, multi-location, etc.)
+	-- nowait: do not wait for the default gr* maps (grr, grn, ...).
 	nnoremap("gr", function()
 		require("mini.extra").pickers.lsp({ scope = "references" })
-	end, { desc = "LSP: [G]oto [R]eferences (picker)", buffer = buffer_number })
+	end, { desc = "LSP: [G]oto [R]eferences (picker)", buffer = buffer_number, nowait = true })
 
 	nnoremap("gi", function()
 		require("mini.extra").pickers.lsp({ scope = "implementation" })
@@ -248,7 +248,7 @@ M.map_lsp_keybinds = function(buffer_number)
 
 	-- Lesser-used
 	nnoremap("gD", vim.lsp.buf.declaration, { desc = "LSP: [G]oto [D]eclaration", buffer = buffer_number })
-	nnoremap("td", vim.lsp.buf.type_definition, { desc = "LSP: [T]ype [D]efinition", buffer = buffer_number })
+	nnoremap("gy", vim.lsp.buf.type_definition, { desc = "LSP: T[y]pe Definition", buffer = buffer_number })
 end
 
 nnoremap("<leader>]", function()
@@ -265,7 +265,7 @@ nnoremap("<leader>tb", function()
 	local light = vim.o.background == "dark"
 	local theme = light and "pearl" or "ink"
 	vim.system({ "pkill", light and "-USR2" or "-USR1", "-x", "foot" })
-	vim.system({ "tmux", "source-file", "~/.config/tmux/kanso-" .. theme .. ".conf" })
+	vim.system({ "tmux", "source-file", vim.fn.expand("~/.config/tmux/kanso-" .. theme .. ".conf") })
 	vim.defer_fn(function()
 		vim.o.background = light and "light" or "dark"
 	end, 300)
@@ -286,18 +286,11 @@ xnoremap("<leader>p", '"_dP')
 vnoremap("<A-j>", ":m '>+1<CR>gv=gv")
 vnoremap("<A-k>", ":m '<-2<CR>gv=gv")
 
--- Reselect the last visual selection
-xnoremap("<<", function()
-	vim.cmd("normal! <<")
-	vim.cmd("normal! gv")
-end)
+-- Indent and keep the selection
+xnoremap("<<", "<gv")
+xnoremap(">>", ">gv")
 
 vnoremap("<leader>fj", ":'<,'>!jq --indent 4 '.'<CR>", { desc = "Format JSON with jq" })
-
-xnoremap(">>", function()
-	vim.cmd("normal! >>")
-	vim.cmd("normal! gv")
-end)
 
 -- Terminal --
 -- Enter normal mode while in a terminal
@@ -309,17 +302,10 @@ tnoremap("<space>", "<space>")
 
 vnoremap("<leader>fj", ":<c-u>'<,'>! jq --indent 4 '.' <CR>")
 
--- Updated Trouble keymaps using the new API
-nnoremap("<leader>xw", "<cmd>Trouble diagnostics toggle<cr>", { desc = "Trouble Workspace diagnostics" })
-nnoremap("<leader>xd", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", { desc = "Trouble Document diagnostics" })
-nnoremap("<leader>xq", "<cmd>Trouble qflist toggle<cr>", { desc = "Trouble Quick Fix" })
-nnoremap("<leader>xl", "<cmd>Trouble loclist toggle<cr>", { desc = "Trouble Local List" })
-nnoremap(
-	"<leader>so",
-	"<cmd>Trouble symbols toggle pinned=true win.relative=win win.position=right<cr>",
-	{ desc = "Trouble Symbol Outline" }
-)
-
 nnoremap("<esc>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight" })
+
+nnoremap("<leader>u", function()
+	require("undotree").open()
+end, { desc = "[u] Undo tree in new buffer" })
 
 return M

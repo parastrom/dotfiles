@@ -1,6 +1,5 @@
--- Enable line numbers
+-- Absolute line numbers only
 vim.opt.nu = true
--- Enable relative line numbers
 vim.opt.rnu = false
 vim.opt.numberwidth = 1
 vim.opt.signcolumn = "yes:1"
@@ -13,7 +12,7 @@ vim.opt.expandtab = true
 -- Enable auto indenting and set it to spaces
 vim.opt.shiftwidth = 2
 
--- Enable smart indenting (see https://stackoverflow.com/questions/1204149/smart-wrap-in-vim)
+-- Keep indent on wrapped lines
 vim.opt.breakindent = true
 
 -- Enable incremental searching
@@ -38,9 +37,6 @@ vim.opt.smartcase = true
 -- Decrease updatetime to 200ms
 vim.opt.updatetime = 200
 
--- Set completeopt to have a better completion experience
-vim.opt.completeopt = { "menuone", "noselect" }
-
 -- Enable persistent undo history
 vim.opt.undofile = true
 
@@ -50,8 +46,10 @@ vim.opt.termguicolors = true
 -- Global border for all floating windows (hover, signature, diagnostics, LSP UI)
 vim.o.winborder = "single"
 
--- Enable access to System Clipboard
-vim.opt.clipboard = "unnamedplus"
+-- Enable access to System Clipboard. Set after startup, because finding the clipboard tool is slow.
+vim.schedule(function()
+	vim.opt.clipboard = "unnamedplus"
+end)
 
 -- Enable cursor line highlight
 vim.opt.cursorline = true
@@ -76,13 +74,8 @@ vim.opt.guicursor = {
 	"sm:block-blinkwait175-blinkoff150-blinkon175", -- Showmatch: block cursor with specific blinking settings
 }
 
+-- Spell checking is turned on per filetype in edit_text.lua.
 vim.opt.spelllang = "en_us"
-vim.api.nvim_create_autocmd("FileType", {
-	pattern = { "markdown", "gitcommit", "text" },
-	callback = function()
-		vim.opt_local.spell = true
-	end,
-})
 
 vim.o.cmdheight = 0
 require("vim._core.ui2").enable({})

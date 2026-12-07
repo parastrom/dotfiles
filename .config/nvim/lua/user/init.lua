@@ -1,7 +1,7 @@
 require("user.options")
 require("user.lazy")
+vim.cmd.packadd("nvim.undotree")
 require("user.keymaps")
 require("user.highlight_yank")
-require("user.format_on_save")
 require("user.edit_text")
 require("user.resize_windows")
