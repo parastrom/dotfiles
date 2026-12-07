@@ -7,8 +7,8 @@ return {
 			require("kanso").setup({
 				italics = false,
 				background = {
-					dark = "zen",
-					light = "zen",
+					dark = "ink",
+					light = "pearl",
 				},
 			})
 			vim.cmd("colorscheme kanso")

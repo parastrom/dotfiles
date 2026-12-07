@@ -15,6 +15,12 @@ else
 fi
 _comp_options+=(globdots)
 
+# cryp tab completion (argcomplete lives in the cryp conda env, not base python)
+autoload -Uz bashcompinit && bashcompinit
+eval "$(~/miniconda3/envs/cryp/bin/register-python-argcomplete cryp)"
+_cryp_argcomplete() { PATH="$HOME/miniconda3/envs/cryp/bin:$PATH" _python_argcomplete "$@" }
+complete -o nospace -o default -o bashdefault -F _cryp_argcomplete cryp
+
 # vi mode
 bindkey -v
 export KEYTIMEOUT=1
@@ -90,7 +96,7 @@ eval "$(mise activate zsh)"
 # Lazy conda - only load when needed
 conda() {
   unfunction conda
-  . "/home/andromeda/miniconda3/etc/profile.d/conda.sh"
+  . "/home/tomisin/miniconda3/etc/profile.d/conda.sh"
   conda "$@"
 }
 

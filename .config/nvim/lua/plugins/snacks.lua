@@ -11,6 +11,7 @@ return {
 			indent = { enabled = true },
 			input = { enabled = true },
 			scroll = { enabled = true },
+			words = { enabled = true },
 		},
 		config = function(_, opts)
 			require("snacks").setup(opts)

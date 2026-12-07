@@ -11,7 +11,6 @@ vim.opt.softtabstop = 2
 vim.opt.expandtab = true
 
 -- Enable auto indenting and set it to spaces
-vim.opt.smartindent = true
 vim.opt.shiftwidth = 2
 
 -- Enable smart indenting (see https://stackoverflow.com/questions/1204149/smart-wrap-in-vim)
@@ -37,7 +36,7 @@ vim.opt.ignorecase = true
 vim.opt.smartcase = true
 
 -- Decrease updatetime to 200ms
-vim.opt.updatetime = 50
+vim.opt.updatetime = 200
 
 -- Set completeopt to have a better completion experience
 vim.opt.completeopt = { "menuone", "noselect" }
@@ -78,4 +77,15 @@ vim.opt.guicursor = {
 }
 
 vim.opt.spelllang = "en_us"
-vim.opt.spell = true
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = { "markdown", "gitcommit", "text" },
+	callback = function()
+		vim.opt_local.spell = true
+	end,
+})
+
+vim.o.cmdheight = 0
+require("vim._core.ui2").enable({})
+
+vim.o.showcmd = true
+vim.o.showcmdloc = "statusline"

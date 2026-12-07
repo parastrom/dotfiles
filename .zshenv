@@ -10,10 +10,10 @@ path=(
     $HOME/bin
     $HOME/.cargo/bin
     $HOME/miniconda3/bin
+    $HOME/go/bin
     $HOME/dev/cryp/bin
     $HOME/bat-extras/bin
     $HOME/.local/share/solana/install/active_release/bin
-    /opt/nvim
     /usr/local/go/bin
     /usr/local/bin
     /usr/bin
@@ -25,3 +25,4 @@ export PATH
 
 # Source additional env files if they exist
 [[ -f "$HOME/.local/bin/env" ]] && . "$HOME/.local/bin/env"
+. "/home/tomisin/.local/share/bob/env/env.sh"

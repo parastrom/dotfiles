@@ -1,0 +1,30 @@
+[cursor]
+
+[colors-dark]
+cursor = c9d1d9 7aa2f7
+foreground = c9d1d9
+background = 0b0e11
+
+# selection
+selection-foreground = 0b0e11
+selection-background = e5c07b
+
+# regular ANSI
+regular0 = 0b0e11  # black
+regular1 = ff6b6b  # red
+regular2 = 7fd487  # green
+regular3 = e5c07b  # yellow
+regular4 = 7aa2f7  # blue
+regular5 = c678dd  # magenta
+regular6 = 56b6c2  # cyan
+regular7 = abb2bf  # white
+
+# bright ANSI
+bright0 = 14171d
+bright1 = ff7f7f
+bright2 = 91e39a
+bright3 = f0cf8f
+bright4 = 8cb7ff
+bright5 = d08cf0
+bright6 = 69cbd7
+bright7 = c9d1d9

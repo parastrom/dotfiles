@@ -3,7 +3,6 @@ local vnoremap = require("user.keymap_utils").vnoremap
 local inoremap = require("user.keymap_utils").inoremap
 local tnoremap = require("user.keymap_utils").tnoremap
 local xnoremap = require("user.keymap_utils").xnoremap
-local illuminate = require("illuminate")
 
 local M = {}
 
@@ -63,20 +62,18 @@ nnoremap("S", function()
 	vim.api.nvim_feedkeys(keys, "n", false)
 end)
 
--- Open Spectre for global find/replace
+-- Global find/replace
 nnoremap("<leader>S", function()
-	require("spectre").toggle()
-end)
+	require("grug-far").toggle_instance({ instanceName = "main" })
+end, { desc = "Grug-far: toggle" })
 
--- Open Spectre for global find/replace for the word under the cursor in normal mode
 nnoremap("<leader>sw", function()
-	require("spectre").open_visual({ select_word = true })
-end, { desc = "Search current w/rd" })
-
--- Open Spectre for global find/replace for the word under the cursor in visual mode
-vnoremap("<leader>sw", function()
-	require("spectre").open_visual({ select_word = true })
+	require("grug-far").open({ prefills = { search = vim.fn.expand("<cword>") } })
 end, { desc = "Search current word" })
+
+vnoremap("<leader>sw", function()
+	require("grug-far").with_visual_selection()
+end, { desc = "Search current selection" })
 
 -- Press 'H', 'L' to jump to start/end of a line (first/last char)
 nnoremap("L", "$")
@@ -254,16 +251,25 @@ M.map_lsp_keybinds = function(buffer_number)
 	nnoremap("td", vim.lsp.buf.type_definition, { desc = "LSP: [T]ype [D]efinition", buffer = buffer_number })
 end
 
--- Vim Illuminate keybinds
 nnoremap("<leader>]", function()
-	illuminate.goto_next_reference()
-	vim.api.nvim_feedkeys("zz", "n", false)
-end, { desc = "Illuminate: Goto next reference" })
+	Snacks.words.jump(1, true)
+	vim.cmd("normal! zz")
+end, { desc = "Goto next reference" })
 
 nnoremap("<leader>[", function()
-	illuminate.goto_prev_reference()
-	vim.api.nvim_feedkeys("zz", "n", false)
-end, { desc = "Illuminate: Goto previous reference" })
+	Snacks.words.jump(-1, true)
+	vim.cmd("normal! zz")
+end, { desc = "Goto previous reference" })
+
+nnoremap("<leader>tb", function()
+	local light = vim.o.background == "dark"
+	local theme = light and "pearl" or "ink"
+	vim.system({ "pkill", light and "-USR2" or "-USR1", "-x", "foot" })
+	vim.system({ "tmux", "source-file", "~/.config/tmux/kanso-" .. theme .. ".conf" })
+	vim.defer_fn(function()
+		vim.o.background = light and "light" or "dark"
+	end, 300)
+end, { desc = "Toggle light/dark theme (nvim + foot + tmux)" })
 
 -- Visual --
 -- Disable Space bar since it'll be used as the leader key
@@ -313,5 +319,7 @@ nnoremap(
 	"<cmd>Trouble symbols toggle pinned=true win.relative=win win.position=right<cr>",
 	{ desc = "Trouble Symbol Outline" }
 )
+
+nnoremap("<esc>", "<cmd>nohlsearch<cr>", { desc = "Clear search highlight" })
 
 return M
